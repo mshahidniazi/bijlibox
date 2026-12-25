@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101828;
+  --color-slate-deep: #1d2939;
+  --color-brand: #2563eb;
+  --color-cyan: #06b6d4;
+  --color-page: #f8fafc;
+  --color-muted: #667085;
+  --color-ink: #344054;
+  --color-line: #eaecf0;
+  --color-ok: #16a34a;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
+  @keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 12px rgb(6 182 212 / .35) } 50% { box-shadow: 0 0 28px rgb(37 99 235 / .7) } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-page); color: var(--color-ink); line-height: 1.6; font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-navy); letter-spacing: -0.02em; line-height: 1.2; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-95 disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .btn-primary { @apply btn bg-linear-to-r from-brand to-[#1d8fe0] text-white shadow-md shadow-brand/25 hover:shadow-lg hover:shadow-cyan/30; }
+  .btn-outline { @apply btn border border-line bg-white text-navy hover:border-brand hover:text-brand; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .card { @apply rounded-2xl border border-line bg-white shadow-sm; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-navy outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .label { @apply mb-1 block text-xs font-medium text-ink; }
+  .h-page { @apply text-3xl font-bold sm:text-4xl; }
+  .h-section { @apply text-2xl font-bold sm:text-3xl; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-widest text-brand; }
+  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize; }
+  .skeleton { @apply animate-pulse rounded-2xl bg-linear-to-r from-brand/10 to-cyan/20; }
+  .nav-link { @apply relative py-2 text-sm font-medium text-navy after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform hover:text-brand hover:after:scale-x-100; }
+  .hero-bg { background: radial-gradient(circle at 75% 40%, #1d4ed8 0, transparent 55%), linear-gradient(135deg, #101828, #0b1f4d); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
